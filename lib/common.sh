@@ -133,9 +133,9 @@ download_github_repo() {
 
     rm -rf "/tmp/${target_dir}" "$tmp_zip"
 
-    if curl -fsSL "https://codeload.github.com/${repo}/zip/refs/heads/main" -o "$tmp_zip"; then
+    if curl -fsSL "https://codeload.github.com/${repo}/zip/refs/heads/main" -o "$tmp_zip" 2>/dev/null; then
         :
-    elif curl -fsSL "https://codeload.github.com/${repo}/zip/refs/heads/master" -o "$tmp_zip"; then
+    elif curl -fsSL "https://codeload.github.com/${repo}/zip/refs/heads/master" -o "$tmp_zip" 2>/dev/null; then
         :
     else
         log_error "Could not download ${repo} from GitHub."
@@ -162,8 +162,7 @@ preflight_checks() {
     fi
 
     if ! command -v gnome-extensions >/dev/null 2>&1; then
-        log_error "gnome-extensions is required but was not found."
-        exit 1
+        log_warn "gnome-extensions not found yet. It will be installed with dependencies if needed."
     fi
 
     if [ "${XDG_CURRENT_DESKTOP}" != "GNOME" ] && [[ "${XDG_CURRENT_DESKTOP}" != *"GNOME"* ]]; then

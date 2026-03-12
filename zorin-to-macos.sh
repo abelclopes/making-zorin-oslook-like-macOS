@@ -16,6 +16,7 @@ source "${SCRIPT_DIR}/lib/theme.sh"
 source "${SCRIPT_DIR}/lib/extensions.sh"
 source "${SCRIPT_DIR}/lib/settings.sh"
 source "${SCRIPT_DIR}/lib/shell.sh"
+source "${SCRIPT_DIR}/lib/keyboard.sh"
 
 APPEARANCE_MODE="light"
 
@@ -26,6 +27,7 @@ print_done_message() {
 	echo -e "  1. Log out and Log back in (or reboot)."
 	echo -e "  2. Open 'Tweaks' to adjust Fonts (Suggest: Inter or Roboto)."
 	echo -e "  3. Manually set a macOS Wallpaper."
+	echo -e "  4. If you configured LightDM, reboot to validate the login screen."
 	echo -e "=========================================${NC}"
 }
 
@@ -63,8 +65,18 @@ run_keyboard_only() {
 	apply_keyboard_settings
 }
 
+run_keyboard_terminal_only() {
+	show_keyboard_terminal_menu
+}
+
 run_shell_only() {
 	install_zsh_and_ohmyzsh
+}
+
+run_login_screen_only() {
+	APPEARANCE_MODE="$1"
+	install_dependencies
+	setup_login_screen_theme
 }
 
 show_menu_and_run() {
@@ -76,11 +88,13 @@ show_menu_and_run() {
 	echo "  4) Theme only - Dark"
 	echo "  5) GNOME extensions only"
 	echo "  6) Dock behavior only"
-	echo "  7) Keyboard only (Mac Command/Option behavior)"
-	echo "  8) Install Zsh + Oh My Zsh"
-	echo "  9) Exit"
+	echo "  7) Keyboard settings only (built-in)"
+	echo "  8) Keyboard mapper (terminal menu)"
+	echo "  9) Install Zsh + Oh My Zsh"
+	echo " 10) Login screen only - LightDM"
+	echo " 11) Exit"
 
-	read -p "Select an option [1-9]: " choice
+	read -p "Select an option [1-11]: " choice
 
 	case "$choice" in
 		1)
@@ -105,9 +119,15 @@ show_menu_and_run() {
 			run_keyboard_only
 			;;
 		8)
-			run_shell_only
+			run_keyboard_terminal_only
 			;;
 		9)
+			run_shell_only
+			;;
+		10)
+			run_login_screen_only "light"
+			;;
+		11)
 			log_info "No changes made. Exiting."
 			exit 0
 			;;

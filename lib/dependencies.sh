@@ -9,11 +9,16 @@ install_dependencies() {
         gnome-shell-extension-manager
         curl
         sassc
+        gtk2-engines-murrine
+        gtk2-engines-pixbuf
         meson
         ninja-build
         gettext
         libglib2.0-dev
         libgtk-3-dev
+        lightdm
+        lightdm-gtk-greeter
+        lightdm-gtk-greeter-settings
         zip
         unzip
     )
